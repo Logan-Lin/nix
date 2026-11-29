@@ -68,6 +68,61 @@ in
           "sidebar.visibility" = "always-show";
           "sidebar.main.tools" = "";
 
+          "browser.uiCustomization.state" = {
+            placements = {
+              widget-overflow-fixed-list = [ ];
+              unified-extensions-area = [ ];
+              nav-bar = [
+                "back-button"
+                "forward-button"
+                "stop-reload-button"
+                "_3c078156-979c-498b-8990-85f7987dd929_-browser-action" # Sidebery
+                "customizableui-special-spring1"
+                "vertical-spacer"
+                "urlbar-container"
+                "customizableui-special-spring2"
+                "downloads-button"
+                "fxa-toolbar-menu-button"
+                "reset-pbm-toolbar-button"
+                "unified-extensions-button"
+                "smartwindow-group-tabs-button"
+                "ai-window-toggle"
+                "ublock0_raymondhill_net-browser-action"
+                "addon_darkreader_org-browser-action"
+                "_61a05c39-ad45-4086-946f-32adb0a40a9d_-browser-action" # linkding
+              ];
+              TabsToolbar = [ ];
+              vertical-tabs = [ "tabbrowser-tabs" ];
+              PersonalToolbar = [ "personal-bookmarks" ];
+              toolbar-menubar = [ "menubar-items" ];
+            };
+            seen = [
+              "reset-pbm-toolbar-button"
+              "developer-button"
+              "screenshot-button"
+              "ublock0_raymondhill_net-browser-action"
+              "_3c078156-979c-498b-8990-85f7987dd929_-browser-action"
+              "_61a05c39-ad45-4086-946f-32adb0a40a9d_-browser-action"
+              "addon_darkreader_org-browser-action"
+            ];
+            dirtyAreaCache = [
+              "nav-bar"
+              "TabsToolbar"
+              "vertical-tabs"
+              "unified-extensions-area"
+              "PersonalToolbar"
+            ];
+            currentVersion = 28;
+            newElementCount = 8;
+          };
+          "browser.uiCustomization.horizontalTabstrip" = [
+            "tabbrowser-tabs"
+            "customizableui-special-spring3"
+            "smartwindow-group-tabs-button"
+            "ai-window-toggle"
+          ];
+          "extensions.unifiedExtensions.button.always_visible" = false;
+
           "browser.search.suggest.enabled" = false;
           "browser.urlbar.autoFill" = false;
           "browser.urlbar.suggest.searches" = false;
@@ -88,7 +143,7 @@ in
 
           "browser.download.useDownloadDir" = true;
 
-          "permissions.default.shortcuts" = 2;
+          "permissions.default.shortcuts" = 0;
 
           "gfx.webrender.all" = true;
           "media.hardware-video-decoding.force-enabled" = true;
