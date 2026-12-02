@@ -184,6 +184,7 @@
     hostsAllow = [ "100.64.0.0/10" "127." ];
     shares.torrent.path = config.services.deluge-custom.downloadDir;
     shares.nsfw.path = "/home/yanlin/nsfw";
+    shares.Documents.path = "/home/yanlin/Documents";
   };
 
   services.borg-custom = {
