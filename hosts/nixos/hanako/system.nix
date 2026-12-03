@@ -72,8 +72,9 @@
     defaultDomain = "yanlincs.com";
     acmeEmail = "cloudflare@yanlincs.com";
     proxies = {
-      # Deluge runs on misaki and is reached through its Tailscale address.
+      # Deluge and Immich run on misaki and are reached through its Tailscale address.
       deluge.backend = "http://100.107.246.21:8112";
+      photo.backend = "http://100.107.246.21:2283";
       link.backend = "http://127.0.0.1:${toString config.services.linkding.port}";
     };
   };
