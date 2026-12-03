@@ -11,6 +11,7 @@
     ../../../modules/docker.nix
     ../../../modules/borg.nix
     ../../../modules/deluge.nix
+    ../../../modules/immich.nix
     ../../../modules/samba.nix
     "${inputs.nixos-hardware}/lenovo/thinkpad/p14s"
     "${inputs.nixos-hardware}/common/cpu/intel/tiger-lake"
@@ -179,6 +180,11 @@
     downloadDir = "/home/yanlin/torrent";
   };
 
+  services.immich-custom = {
+    enable = true;
+    externalDomain = "https://photo.yanlincs.com";
+  };
+
   services.samba-share = {
     enable = true;
     hostsAllow = [ "100.64.0.0/10" "127." ];
@@ -192,7 +198,12 @@
     repositoryUrl = "ssh://oomuroke/./misaki";
     backupPaths = [
       "/home/yanlin/Documents"
+      # Thumbnails and transcoded videos are left out, since Immich can regenerate them.
+      "${config.services.immich.mediaLocation}/library"
+      "${config.services.immich.mediaLocation}/upload"
+      "${config.services.immich.mediaLocation}/profile"
     ];
+    dumpPostgres = true;
     backupFrequency = "*-*-* 01:00:00";
     checkFrequency = "Sun *-*-* 13:00:00";
   };
