@@ -83,7 +83,6 @@
     enable = true;
     repositoryUrl = "ssh://oomuroke/./hanako";
     backupPaths = [
-      "/var/lib/mongodb"
       "/var/lib/linkding"
       "/home/yanlin/.ssh"
     ];
