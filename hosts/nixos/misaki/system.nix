@@ -198,10 +198,7 @@
     repositoryUrl = "ssh://oomuroke/./misaki";
     backupPaths = [
       "/home/yanlin/Documents"
-      # Thumbnails and transcoded videos are left out, since Immich can regenerate them.
       "${config.services.immich.mediaLocation}/library"
-      "${config.services.immich.mediaLocation}/upload"
-      "${config.services.immich.mediaLocation}/profile"
     ];
     dumpPostgres = true;
     backupFrequency = "*-*-* 01:00:00";
