@@ -12,6 +12,7 @@
     ../../../modules/borg.nix
     ../../../modules/deluge.nix
     ../../../modules/immich.nix
+    ../../../modules/media-server.nix
     ../../../modules/samba.nix
     "${inputs.nixos-hardware}/lenovo/thinkpad/p14s"
     "${inputs.nixos-hardware}/common/cpu/intel/tiger-lake"
@@ -184,6 +185,8 @@
     enable = true;
     externalDomain = "https://photo.yanlincs.com";
   };
+
+  services.media-server.enable = true;
 
   services.samba-share = {
     enable = true;
