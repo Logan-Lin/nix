@@ -1,4 +1,4 @@
-# Jellyfin media server, with Sonarr and Radarr fetching TV shows and movies.
+# Jellyfin media server, with Sonarr and Radarr fetching TV shows and movies, and Navidrome streaming music.
 
 { config, lib, ... }:
 
@@ -15,7 +15,12 @@ in
 
 {
   options.services.media-server = {
-    enable = mkEnableOption "Jellyfin, Sonarr, and Radarr media services";
+    enable = mkEnableOption "Jellyfin, Sonarr, Radarr, and Navidrome media services";
+
+    musicDir = mkOption {
+      type = types.str;
+      description = "Directory of the music library served by Navidrome";
+    };
 
     gpuDevice = mkOption {
       type = types.nullOr types.str;
@@ -71,8 +76,21 @@ in
       settings = arrSettings;
     };
 
+    services.navidrome = {
+      enable = true;
+      user = "yanlin";
+      group = "users";
+      settings = {
+        Address = "0.0.0.0";
+        MusicFolder = cfg.musicDir;
+        EnableExternalServices = false;
+        Plugins.Enabled = false;
+      };
+    };
+
     # The upstream units hide /home, where the download folder and the library live.
     systemd.services.sonarr.serviceConfig.ProtectHome = mkForce false;
     systemd.services.radarr.serviceConfig.ProtectHome = mkForce false;
+    systemd.services.navidrome.serviceConfig.ProtectHome = mkForce "tmpfs";
   };
 }

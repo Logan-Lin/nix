@@ -186,7 +186,10 @@
     externalDomain = "https://photo.yanlincs.com";
   };
 
-  services.media-server.enable = true;
+  services.media-server = {
+    enable = true;
+    musicDir = "/home/yanlin/music";
+  };
 
   services.samba-share = {
     enable = true;
@@ -202,6 +205,7 @@
     backupPaths = [
       "/home/yanlin/Documents"
       "${config.services.immich.mediaLocation}/library"
+      config.services.media-server.musicDir
     ];
     dumpPostgres = true;
     backupFrequency = "*-*-* 01:00:00";

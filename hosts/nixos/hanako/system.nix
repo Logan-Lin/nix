@@ -80,6 +80,7 @@
       };
       sonarr.backend = "http://100.107.246.21:8989";
       radarr.backend = "http://100.107.246.21:7878";
+      music.backend = "http://100.107.246.21:4533";
       link.backend = "http://127.0.0.1:${toString config.services.linkding.port}";
     };
   };
