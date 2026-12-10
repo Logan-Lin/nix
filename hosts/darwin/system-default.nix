@@ -39,6 +39,7 @@
       "librewolf"
       "ungoogled-chromium"
       "thunderbird"
+      "wechat"
       "tencent-meeting"
       "clash-verge-rev"
       "tailscale-app"
