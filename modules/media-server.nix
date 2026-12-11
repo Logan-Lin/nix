@@ -1,4 +1,4 @@
-# Jellyfin media server, with Sonarr and Radarr fetching TV shows and movies, and Navidrome streaming music.
+# Jellyfin media server, with Sonarr and Radarr fetching TV shows and movies, Navidrome streaming music, and Audiobookshelf fetching podcasts.
 
 { config, lib, ... }:
 
@@ -15,7 +15,7 @@ in
 
 {
   options.services.media-server = {
-    enable = mkEnableOption "Jellyfin, Sonarr, Radarr, and Navidrome media services";
+    enable = mkEnableOption "Jellyfin, Sonarr, Radarr, Navidrome, and Audiobookshelf media services";
 
     musicDir = mkOption {
       type = types.str;
@@ -86,6 +86,14 @@ in
         EnableExternalServices = false;
         Plugins.Enabled = false;
       };
+    };
+
+    # Podcast libraries and their folders are set up in the web interface.
+    services.audiobookshelf = {
+      enable = true;
+      user = "yanlin";
+      group = "users";
+      host = "0.0.0.0";
     };
 
     # The upstream units hide /home, where the download folder and the library live.
