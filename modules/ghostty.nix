@@ -36,9 +36,6 @@ in
           "Noto Sans CJK TC"
           "Noto Sans CJK JP"
         ];
-        font-family-bold = "JetBrainsMono NFM Bold";
-        font-family-italic = "JetBrainsMono NFM Italic";
-        font-family-bold-italic = "JetBrainsMono NFM Bold Italic";
         font-size = cfg.fontSize;
 
         theme = "Gruvbox Dark Hard";
