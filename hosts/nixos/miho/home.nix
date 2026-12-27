@@ -17,6 +17,7 @@ in
     ../home-default.nix
     ../../../modules/syncthing.nix
     ../../../modules/agent/claude.nix
+    ../../../modules/agent/opencode.nix
   ];
 
   syncthing-custom.folders = {
