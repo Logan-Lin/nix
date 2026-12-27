@@ -26,6 +26,7 @@ in
     ../home-default.nix
     ../../../modules/syncthing.nix
     ../../../modules/agent/claude.nix
+    ../../../modules/agent/opencode.nix
     ../../../modules/ghostty.nix
     ../../../modules/librewolf.nix
     ../../../modules/vscodium.nix

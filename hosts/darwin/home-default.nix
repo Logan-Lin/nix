@@ -50,6 +50,7 @@ in
     ../home-default.nix
     ../../modules/ghostty.nix
     ../../modules/agent/claude.nix
+    ../../modules/agent/opencode.nix
     ../../modules/librewolf.nix
     ../../modules/syncthing.nix
     ../../modules/vscodium.nix
