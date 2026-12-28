@@ -74,14 +74,6 @@
     proxies = {
       deluge.backend = "http://100.107.246.21:8112";
       photo.backend = "http://100.107.246.21:2283";
-      jellyfin = {
-        backend = "http://100.107.246.21:8096";
-        extraConfig = "proxy_buffering off;";
-      };
-      sonarr.backend = "http://100.107.246.21:8989";
-      radarr.backend = "http://100.107.246.21:7878";
-      music.backend = "http://100.107.246.21:4533";
-      podcast.backend = "http://100.107.246.21:8000";
       link.backend = "http://127.0.0.1:${toString config.services.linkding.port}";
     };
   };
