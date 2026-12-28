@@ -10,7 +10,6 @@
     ../system-default.nix
     ../../../modules/docker.nix
     ../../../modules/borg.nix
-    ../../../modules/deluge.nix
     ../../../modules/immich.nix
     ../../../modules/samba.nix
     "${inputs.nixos-hardware}/lenovo/thinkpad/p14s"
@@ -175,11 +174,6 @@
     lm_sensors
   ];
 
-  services.deluge-custom = {
-    enable = true;
-    downloadDir = "/home/yanlin/torrent";
-  };
-
   services.immich-custom = {
     enable = true;
     externalDomain = "https://photo.yanlincs.com";
@@ -188,7 +182,6 @@
   services.samba-share = {
     enable = true;
     hostsAllow = [ "100.64.0.0/10" "127." ];
-    shares.torrent.path = config.services.deluge-custom.downloadDir;
     shares.nsfw.path = "/home/yanlin/nsfw";
     shares.Documents.path = "/home/yanlin/Documents";
   };
