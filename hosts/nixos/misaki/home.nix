@@ -16,7 +16,6 @@ in
   imports = [
     ../home-default.nix
     ../../../modules/syncthing.nix
-    ../../../modules/agent/claude.nix
     ../../../modules/agent/opencode.nix
   ];
 

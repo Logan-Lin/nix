@@ -49,7 +49,6 @@ in
   imports = [
     ../home-default.nix
     ../../modules/ghostty.nix
-    ../../modules/agent/claude.nix
     ../../modules/agent/opencode.nix
     ../../modules/librewolf.nix
     ../../modules/syncthing.nix
