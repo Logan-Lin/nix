@@ -12,7 +12,6 @@
     ../../../modules/borg.nix
     ../../../modules/deluge.nix
     ../../../modules/immich.nix
-    ../../../modules/media-server.nix
     ../../../modules/samba.nix
     "${inputs.nixos-hardware}/lenovo/thinkpad/p14s"
     "${inputs.nixos-hardware}/common/cpu/intel/tiger-lake"
@@ -186,11 +185,6 @@
     externalDomain = "https://photo.yanlincs.com";
   };
 
-  services.media-server = {
-    enable = true;
-    musicDir = "/home/yanlin/music";
-  };
-
   services.samba-share = {
     enable = true;
     hostsAllow = [ "100.64.0.0/10" "127." ];
@@ -205,7 +199,6 @@
     backupPaths = [
       "/home/yanlin/Documents"
       "${config.services.immich.mediaLocation}/library"
-      config.services.media-server.musicDir
     ];
     dumpPostgres = true;
     backupFrequency = "*-*-* 01:00:00";
