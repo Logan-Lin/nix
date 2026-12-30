@@ -15,25 +15,6 @@
     Proofread the target file(s). Fix only basic errors, including grammar, spelling, and punctuation errors.
   '';
 
-  polish = ''
-    ---
-    description: Proofread text for basic errors and enforce writing style rules
-    argument-hint: <file>
-    ---
-
-    ## Target
-
-    $ARGUMENTS
-
-    ## Task
-
-    Proofread and edit the target file(s). Fix basic errors, including grammar, spelling, and punctuation errors. Also enforce the following writing style rules:
-
-    1. Use plain and direct wording and sentence structure. Do not use needlessly fancy or indirect wording, idioms, or slang.
-    2. Use the same term every time you refer to the same thing.
-    3. Make the content self-contained, so a reader who sees only the content can follow it.
-  '';
-
   fact-check = ''
     ---
     description: Check text for factual errors against reputable sources
