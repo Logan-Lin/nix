@@ -9,13 +9,11 @@
     settings = {
       gui = {
         theme = {
-          lightTheme = false;
           activeBorderColor = ["#83a598" "bold"];
           inactiveBorderColor = ["#504945"];
           searchingActiveBorderColor = ["#fabd2f" "bold"];
           optionsTextColor = ["#83a598"];
           selectedLineBgColor = ["#3c3836"];
-          selectedRangeBgColor = ["#3c3836"];
           cherryPickedCommitBgColor = ["#83a598"];
           cherryPickedCommitFgColor = ["#ebdbb2"];
           markedBaseCommitBgColor = ["#fabd2f"];
@@ -23,6 +21,7 @@
           unstagedChangesColor = ["#fb4934"];
           defaultFgColor = ["#ebdbb2"];
         };
+        colorScheme = "dark";
 
         showFileTree = true;
         showListFooter = true;
@@ -46,17 +45,18 @@
         enlargedSideViewLocation = "left";
         language = "en";
         nerdFontsVersion = "3";
-        diffContextSize = 3;
         scrollHeight = 20;
       };
 
       git = {
         diffRenderers = [
           {
+            type = "stdinFilter";
             colorArg = "always";
             command = "delta --dark --paging=never";
           }
         ];
+        diffContextSize = 3;
 
         commit = {
           signOff = false;
@@ -69,12 +69,22 @@
           args = "";
         };
 
-        skipHookPrefix = "WIP";
+        skipHookPrefixes = ["WIP"];
         autoFetch = true;
         autoRefresh = true;
-        branchLogCmd = "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --";
-        allBranchesLogCmds = [
-          "git log --graph --all --color=always --abbrev-commit --decorate --date=relative  --pretty=medium"
+        branchLogs = [
+          {
+            customLogCommand = "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --";
+            wrapLines = false;
+          }
+          {}
+        ];
+        allBranchesLogs = [
+          {
+            customLogCommand = "git log --graph --all --color=always --abbrev-commit --decorate --date=relative  --pretty=medium";
+            wrapLines = false;
+          }
+          {}
         ];
         disableForcePushing = false;
         commitPrefixes = {};
@@ -94,6 +104,7 @@
 
       update = {
         method = "never";
+        days = 0;
       };
 
       confirmOnQuit = false;
@@ -101,51 +112,42 @@
 
       keybinding = {
         universal = {
-          quit = "q";
-          quit-alt1 = "<c-c>";
+          quit = ["q" "<c-c>"];
           return = "<esc>";
           quitWithoutChangingDirectory = "Q";
           togglePanel = "<tab>";
-          prevItem = "<up>";
-          nextItem = "<down>";
-          prevItem-alt = "k";
-          nextItem-alt = "j";
+          prevItem = ["<up>" "k"];
+          nextItem = ["<down>" "j"];
           prevPage = ",";
           nextPage = ".";
           scrollLeft = "H";
           scrollRight = "L";
-          gotoTop = "<";
-          gotoBottom = ">";
+          gotoTop = ["<" "<home>"];
+          gotoBottom = [">" "<end>"];
           toggleRangeSelect = "v";
           rangeSelectDown = "<s-down>";
           rangeSelectUp = "<s-up>";
-          prevBlock = "<left>";
-          nextBlock = "<right>";
-          prevBlock-alt = "h";
-          nextBlock-alt = "l";
-          nextBlock-alt2 = "<tab>";
-          prevBlock-alt2 = "<backtab>";
+          prevBlock = ["<left>" "h" "<backtab>"];
+          nextBlock = ["<right>" "l" "<tab>"];
           jumpToBlock = ["1" "2" "3" "4" "5"];
           nextMatch = "n";
           prevMatch = "N";
           startSearch = "/";
-          optionMenu = "?";
-          optionMenu-alt1 = "x";
+          optionMenu = ["?" "x"];
           select = "<space>";
           goInto = "<enter>";
           confirm = "<enter>";
-          confirmInEditor = "<a-enter>";
+          confirmInEditor = ["<a-enter>" "<ctrl+s>"];
           remove = "d";
           new = "n";
           newWorktree = "w";
           edit = "e";
           openFile = "o";
-          scrollUpMain = "<c-b>";
-          scrollDownMain = "<c-f>";
+          scrollUpMain = ["<c-b>" "K" "<ctrl+u>"];
+          scrollDownMain = ["<c-f>" "J" "<ctrl+d>"];
           executeShellCommand = ":";
           createRebaseOptionsMenu = "m";
-          diffingMenu = "W";
-          diffingMenu-alt = "<c-e>";
+          diffingMenu = ["W" "<c-e>"];
           copyToClipboard = "<c-o>";
           submitEditorText = "<enter>";
           extrasMenu = "@";
