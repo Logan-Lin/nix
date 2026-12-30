@@ -57,7 +57,6 @@ in
 
   syncthing-custom.folders = {
     Documents = { enable = true; };
-    Downloads = { enable = true; };
   };
 
   programs.librewolf-custom = {
