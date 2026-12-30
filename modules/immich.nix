@@ -87,6 +87,14 @@ in
         nightlyTasks.generateMemories = false;
 
         storageTemplate.enabled = true;
+
+        # Hide the sidebar's "Not backed up" backup promotion and the "Buy Immich" button.
+        theme.customCss = ''
+          a[href="/admin/backups"],
+          .license-status {
+            display: none !important;
+          }
+        '';
       };
     };
 
