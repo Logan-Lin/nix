@@ -32,7 +32,6 @@
     casks = [
       # System
       "nikitabobko/tap/aerospace"
-      "linearmouse"
       "maccy"
       "keepassxc"
       # Internet
