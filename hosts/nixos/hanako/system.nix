@@ -1,6 +1,6 @@
 # hanako is a headless cloud server.
 
-{ config, pkgs, ... }:
+{ ... }:
 
 {
   imports = [
@@ -61,19 +61,12 @@
 
   services.journald.settings.Journal.SystemMaxUse = "1G";
 
-  # NOTE: Create the first user after deploy with `sudo linkding-manage createsuperuser`.
-  services.linkding = {
-    enable = true;
-    settings.LD_CSRF_TRUSTED_ORIGINS = "https://link.yanlincs.com";
-  };
-
   services.reverse-proxy = {
     enable = true;
     defaultDomain = "yanlincs.com";
     acmeEmail = "cloudflare@yanlincs.com";
     proxies = {
       photo.backend = "http://100.107.246.21:2283";
-      link.backend = "http://127.0.0.1:${toString config.services.linkding.port}";
     };
   };
 
@@ -81,7 +74,6 @@
     enable = true;
     repositoryUrl = "ssh://oomuroke/./hanako";
     backupPaths = [
-      "/var/lib/linkding"
       "/home/yanlin/.ssh"
     ];
     backupFrequency = "*-*-* 03:00:00";
