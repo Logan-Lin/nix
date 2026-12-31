@@ -230,12 +230,8 @@ in
             "<CR>" = [ "accept" "fallback" ];
           };
           sources = {
-            default = [ "snippets" "path" "dictionary" ];
+            default = [ "path" "dictionary" ];
             providers = {
-              snippets.opts = {
-                search_paths = [ "~/Documents/app-state/snippet.json" ];
-                global_snippets = [ "snippet" ];
-              };
               dictionary = {
                 module = "blink-cmp-dictionary";
                 name = "Dict";
