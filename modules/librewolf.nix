@@ -156,43 +156,12 @@ in
           # DRM
           "media.eme.enabled" = true;
           "media.gmp-widevinecdm.enabled" = true;
-          "media.eme.require-app-approval" = false;
-          "permissions.default.media-key-system-access" = 1;
-          "librewolf.eme.gmp-clearkey.enabled" = true;
-          "media.gmp-manager.updateEnabled" = true;
-          "media.gmp-widevinecdm.allow-chromium-update" = true;
-          "media.gmp-gmpopenh264.enabled" = true;
 
-          # WebGL / WebGPU / WebSerial
+          # WebGL
           "webgl.disabled" = false;
           "webgl.enable-webgl2" = true;
           "webgl.force-enabled" = true;
           "librewolf.webgl.prompt" = false;
-          "dom.webgpu.enabled" = true;
-          "pdfjs.enableWebGPU" = true;
-          "dom.webserial.enabled" = true;
-          "dom.webserial.gated" = false;
-
-          # Autoplay (block only audible media)
-          "media.autoplay.default" = 1;
-
-          # Re-enable functionality disabled by LibreWolf defaults
-          "privacy.trackingprotection.allow_list.convenience.enabled" = true;
-          "network.http.referer.XOriginTrimmingPolicy" = 0;
-          "pdfjs.enableScripting" = true;
-          "browser.ai.control.speechRecognition" = "available";
-          "media.webspeech.recognition.enable" = true;
-          "beacon.enabled" = true;
-          "browser.link.open_newwindow.restriction" = 2;
-          "dom.disable_window_move_resize" = false;
-          "network.auth.subresource-http-auth-allow" = 2;
-          "geo.provider.use_corelocation" = true;
-          "security.cert_pinning.enforcement_level" = 1;
-          "security.ssl.require_safe_negotiation" = false;
-          "security.ssl.treat_unsafe_negotiation_as_broken" = false;
-          "permissions.default.local-network" = 1;
-          "permissions.default.loopback-network" = 1;
-          "network.lna.local-network-to-localhost.skip-checks" = true;
 
           # Allow popups
           "dom.disable_open_during_load" = false;
