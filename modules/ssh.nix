@@ -36,7 +36,6 @@ in
         HostName = "ai-fe02.srv.aau.dk";
         User = "hb05nk@cs.aau.dk";
         IdentityFile = "${keyDir}/aicloud";
-        ProxyJump = "misaki";
       };
 
       "aicloud.lan" = {
@@ -62,12 +61,6 @@ in
         User = "u546684";
         Port = 23;
         IdentityFile = "${keyDir}/hetzner";
-      };
-
-      "misaki" = {
-        HostName = "misaki";
-        User = "yanlin";
-        IdentityFile = "${keyDir}/thinkpad";
       };
 
       "sakurako" = {
