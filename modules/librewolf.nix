@@ -153,19 +153,6 @@ in
           "gfx.webrender.all" = true;
           "media.hardware-video-decoding.force-enabled" = true;
 
-          # DRM
-          "media.eme.enabled" = true;
-          "media.gmp-widevinecdm.enabled" = true;
-
-          # WebGL
-          "webgl.disabled" = false;
-          "webgl.enable-webgl2" = true;
-          "webgl.force-enabled" = true;
-          "librewolf.webgl.prompt" = false;
-
-          # Allow popups
-          "dom.disable_open_during_load" = false;
-
           "full-screen-api.warning.timeout" = 0;
           "browser.fullscreen.exit_on_escape" = false;
 
