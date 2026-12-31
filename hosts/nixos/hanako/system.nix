@@ -64,9 +64,6 @@
     enable = true;
     defaultDomain = "yanlincs.com";
     acmeEmail = "cloudflare@yanlincs.com";
-    proxies = {
-      photo.backend = "http://100.107.246.21:2283";
-    };
   };
 
 }
