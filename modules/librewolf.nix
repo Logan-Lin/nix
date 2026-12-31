@@ -131,7 +131,7 @@ in
           "browser.search.suggest.enabled" = false;
           "browser.urlbar.autoFill" = false;
           "browser.urlbar.suggest.searches" = false;
-          "browser.urlbar.suggest.history" = false;
+          "browser.urlbar.suggest.history" = true;
           "browser.urlbar.suggest.bookmark" = true;
           "browser.urlbar.suggest.openpage" = false;
           "browser.urlbar.suggest.remotetab" = false;
