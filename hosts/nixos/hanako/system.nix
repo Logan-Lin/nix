@@ -10,7 +10,6 @@
     ../system-default.nix
     ../../../modules/podman.nix
     ../../../modules/nginx.nix
-    ../../../modules/borg.nix
   ];
 
   boot.loader.grub = {
@@ -68,16 +67,6 @@
     proxies = {
       photo.backend = "http://100.107.246.21:2283";
     };
-  };
-
-  services.borg-custom = {
-    enable = true;
-    repositoryUrl = "ssh://oomuroke/./hanako";
-    backupPaths = [
-      "/home/yanlin/.ssh"
-    ];
-    backupFrequency = "*-*-* 03:00:00";
-    checkFrequency = "Sun *-*-* 11:00:00";
   };
 
 }
