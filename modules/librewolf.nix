@@ -40,6 +40,32 @@ in
 
         extensions.packages = extensions;
 
+        bookmarks = {
+          force = true;
+          settings = [
+            {
+              name = "Bookmarks Toolbar";
+              toolbar = true;
+              bookmarks = [
+                { name = "Notion"; url = "https://app.notion.com/"; }
+                { name = "mailbox.org"; url = "https://app.mailbox.org/"; }
+                { name = "Syncthing"; url = "http://127.0.0.1:8384/"; }
+                {
+                  name = "Private tracker";
+                  bookmarks = [
+                    { name = "JPopsuki"; url = "https://jpopsuki.eu/index.php"; }
+                    { name = "HDSky"; url = "https://hdsky.me/torrents.php"; }
+                    { name = "OurBits"; url = "https://ourbits.club/torrents.php"; }
+                    { name = "PTerClub"; url = "https://pterclub.net/torrents.php"; }
+                    { name = "U2分享園"; url = "https://u2.dmhy.org/torrents.php"; }
+                    { name = "梓喵"; url = "https://azusa.wiki/torrents.php"; }
+                  ];
+                }
+              ];
+            }
+          ];
+        };
+
         userChrome = ''
           :root {
             --toolbox-background-color: #1d2021 !important;
@@ -172,5 +198,15 @@ in
         };
       };
     };
+
+    # LibreWolf ships NoDefaultBookmarks=true, which blocks Home Manager's declarative bookmarks from importing.
+    home.activation.librewolfAllowDefaultBookmarks = mkIf pkgs.stdenv.hostPlatform.isDarwin (
+      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        policyFile=/Applications/LibreWolf.app/Contents/Resources/distribution/policies.json
+        if [ -f "$policyFile" ] && ${pkgs.gnugrep}/bin/grep -q '"NoDefaultBookmarks"[[:space:]]*:[[:space:]]*true' "$policyFile"; then
+          run ${pkgs.gnused}/bin/sed -i 's/"NoDefaultBookmarks"[[:space:]]*:[[:space:]]*true/"NoDefaultBookmarks": false/' "$policyFile"
+        fi
+      ''
+    );
   };
 }
