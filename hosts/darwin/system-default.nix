@@ -43,6 +43,7 @@
       "clash-verge-rev"
       "tailscale-app"
       "localsend"
+      "transmission"
       # Productivity
       "ghostty"
       "vscodium"
@@ -53,6 +54,7 @@
       "slidepilot"
       "drawio"
       "inkscape"
+      "typewhisper"
       # Media
       "iina"
     ];

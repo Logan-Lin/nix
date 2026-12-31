@@ -116,6 +116,15 @@ in
     };
   };
 
+  launchd.agents.typewhisper = {
+    enable = true;
+    config = {
+      ProgramArguments = [ "/Applications/TypeWhisper.app/Contents/MacOS/TypeWhisper" ];
+      RunAtLoad = true;
+      KeepAlive = false;
+    };
+  };
+
   home.activation.setFileAssociations = config.lib.dag.entryAfter ["writeBoundary"] ''
     run /usr/bin/swift ${setFileAssociationsScript}
   '';
