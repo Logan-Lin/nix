@@ -55,7 +55,12 @@ in
 
           #sidebar-box:not([sidebar-positionend]) {
             --sidebar-box-start-start-radius: 0 !important;
+            --sidebar-box-start-end-radius: 0 !important;
             border-inline-start: none !important;
+          }
+
+          #tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+            border-start-start-radius: 0 !important;
           }
         '';
 
