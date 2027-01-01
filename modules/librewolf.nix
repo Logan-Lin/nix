@@ -11,7 +11,6 @@ let
     if firefox-addons != null then
       with (firefox-addons.overlays.default pkgs pkgs).firefox-addons; [
         sidebery
-        linkding-extension
         darkreader
       ]
     else [];
@@ -120,7 +119,6 @@ in
                 "ai-window-toggle"
                 "ublock0_raymondhill_net-browser-action"
                 "addon_darkreader_org-browser-action"
-                "_61a05c39-ad45-4086-946f-32adb0a40a9d_-browser-action" # linkding
               ];
               TabsToolbar = [ ];
               vertical-tabs = [ "tabbrowser-tabs" ];
@@ -133,7 +131,6 @@ in
               "screenshot-button"
               "ublock0_raymondhill_net-browser-action"
               "_3c078156-979c-498b-8990-85f7987dd929_-browser-action"
-              "_61a05c39-ad45-4086-946f-32adb0a40a9d_-browser-action"
               "addon_darkreader_org-browser-action"
             ];
             dirtyAreaCache = [
