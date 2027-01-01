@@ -17,6 +17,8 @@ in
         package = stable.podman;
         dockerCompat = true;
         defaultNetwork.settings.dns_enabled = true;
+        # Podman 6.2 no longer includes runc by default, so keep it for containers that use the runc runtime.
+        extraRuntimes = [ stable.runc ];
         # netavark is the network backend and aardvark-dns the DNS server that make dns_enabled work.
         extraPackages = [ stable.netavark stable.aardvark-dns ];
       };

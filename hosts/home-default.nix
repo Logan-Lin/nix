@@ -10,7 +10,10 @@
     ../modules/git.nix
     ../modules/lazygit.nix
     ../modules/btop.nix
+    ../modules/yt-dlp.nix
   ];
+
+  programs.yt-dlp-custom.enable = true;
 
   home.username = "yanlin";
   home.stateVersion = "24.05";
