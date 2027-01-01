@@ -39,6 +39,8 @@
     firewall.enable = true;
   };
 
+  services.tailscale.extraSetFlags = [ "--advertise-exit-node" ];
+
   services.openssh = {
     settings = {
       PermitRootLogin = "prohibit-password";
