@@ -349,12 +349,6 @@ in
         action = ":lua close_current_buffer()<CR>";
         options = { desc = "Close current buffer"; };
       }
-      {
-        mode = "n";
-        key = "<leader>X";
-        action = ":lua close_other_buffers()<CR>";
-        options = { desc = "Close all buffers except current"; };
-      }
     ];
 
     extraConfigLua = ''
@@ -453,21 +447,6 @@ in
           vim.cmd("enew")
         end
         vim.api.nvim_buf_delete(current_buf, { force = false })
-      end
-
-      function close_other_buffers()
-        local current_buf = vim.api.nvim_get_current_buf()
-        local buffers = vim.api.nvim_list_bufs()
-
-        for _, buf in ipairs(buffers) do
-          if buf ~= current_buf and vim.api.nvim_buf_is_valid(buf) then
-            local buftype = vim.api.nvim_buf_get_option(buf, 'buftype')
-
-            if buftype == "" then
-              vim.api.nvim_buf_delete(buf, { force = false })
-            end
-          end
-        end
       end
 
       vim.api.nvim_set_hl(0, "MiniTablineCurrent",         { bg = "#1d2021", fg = "#ebdbb2", bold = true })
