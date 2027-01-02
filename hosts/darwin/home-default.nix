@@ -11,7 +11,7 @@ let
     import UniformTypeIdentifiers
 
     let associations: [(bundleId: String, extensions: [String])] = [
-      ("com.vscodium", [
+      ("com.apple.TextEdit", [
         "txt", "nix", "sh", "bash", "zsh", "fish",
         "py", "js", "ts", "jsx", "tsx", "json", "yaml", "yml", "toml",
         "xml", "css", "log", "csv", "conf", "config", "ini", "env",
@@ -52,7 +52,6 @@ in
     ../../modules/agent/opencode.nix
     ../../modules/librewolf.nix
     ../../modules/syncthing.nix
-    ../../modules/vscodium.nix
   ];
 
   syncthing-custom.folders = {
@@ -65,11 +64,6 @@ in
   };
 
   programs.ghostty-custom = {
-    enable = true;
-    package = null;
-  };
-
-  programs.vscodium-custom = {
     enable = true;
     package = null;
   };
