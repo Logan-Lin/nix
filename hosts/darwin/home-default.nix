@@ -83,40 +83,19 @@ in
     choose-gui
   ];
 
-  launchd.agents.maccy = {
+  launchd.agents = lib.mapAttrs (name: app: {
     enable = true;
     config = {
-      ProgramArguments = [ "/Applications/Maccy.app/Contents/MacOS/Maccy" ];
+      ProgramArguments = [ "/Applications/${app}.app/Contents/MacOS/${app}" ];
       RunAtLoad = true;
       KeepAlive = false;
     };
-  };
-
-  launchd.agents.aerospace = {
-    enable = true;
-    config = {
-      ProgramArguments = [ "/Applications/AeroSpace.app/Contents/MacOS/AeroSpace" ];
-      RunAtLoad = true;
-      KeepAlive = false;
-    };
-  };
-
-  launchd.agents.tailscale = {
-    enable = true;
-    config = {
-      ProgramArguments = [ "/Applications/Tailscale.app/Contents/MacOS/Tailscale" ];
-      RunAtLoad = true;
-      KeepAlive = false;
-    };
-  };
-
-  launchd.agents.typewhisper = {
-    enable = true;
-    config = {
-      ProgramArguments = [ "/Applications/TypeWhisper.app/Contents/MacOS/TypeWhisper" ];
-      RunAtLoad = true;
-      KeepAlive = false;
-    };
+  }) {
+    maccy = "Maccy";
+    snipaste = "Snipaste";
+    aerospace = "AeroSpace";
+    tailscale = "Tailscale";
+    typewhisper = "TypeWhisper";
   };
 
   home.activation.setFileAssociations = config.lib.dag.entryAfter ["writeBoundary"] ''

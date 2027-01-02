@@ -33,6 +33,7 @@
       # System
       "nikitabobko/tap/aerospace"
       "maccy"
+      "snipaste"
       "keepassxc"
       # Internet
       "librewolf"
